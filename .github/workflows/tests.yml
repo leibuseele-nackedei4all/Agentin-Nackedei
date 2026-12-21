@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Python syntax check
+        run: |
+          python3 -m py_compile server.py comfyui_client.py mcp_client.py \
+            ttsforfree_client.py ttsforfree_service.py stt_worker.py \
+            mcp/memory-server.py mcp/files-server.py
+
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Node syntax check
+        run: node --check web/js/app.js
+
+      - name: Node tests
+        run: |
+          node --test tests/livespeech.test.mjs tests/ttsforfree_polling.test.mjs \
+            tests/wakecommands.test.mjs tests/wakeword.test.mjs
