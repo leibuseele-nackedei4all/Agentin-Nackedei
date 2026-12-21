@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a0806">
+<meta name="color-scheme" content="dark">
+<title>Nacke*Dei · KI-Chat</title>
+<link rel="stylesheet" href="/vendor/xterm.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ===================== SVG-Icons ===================== -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></symbol>
+  <symbol id="i-vol-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h7M15 18h5"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-attach" viewBox="0 0 24 24"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10 18.5a2 2 0 0 1-3-3L15 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 20"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v3H6v-3l4-3-1-6ZM12 15v6"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="m7 21-4-4L17 3l4 4L7 21Z"/><path d="m13 7 4 4"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-mcp" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.8 15.8 2.9 11.6A5.1 5.1 0 0 1 12 6.3a5.1 5.1 0 0 1 9.1 5.3C19.2 15.8 12 20.5 12 20.5Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 5.5A3 3 0 0 1 15 5v6M9 9v2a3 3 0 0 0 4.6 2.6M5.5 11.5a6.5 6.5 0 0 0 10.2 5.3M12 18v3M9 21h6M4 4l16 16"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7.5 9a4.5 4.5 0 1 1 9 0c0 2.4-1.7 3.5-2.7 5.2-.7 1.1-.8 3.3-2.6 3.3a2.4 2.4 0 0 1-2.4-2.4"/><path d="M10.3 9a1.7 1.7 0 1 1 3.4 0c0 1.3-1.1 1.8-1.6 2.9"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M16 5.5a3 3 0 0 1 0 5.8M17.5 21a6 6 0 0 0-2-4.5"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17 10.2a2.4 2.4 0 1 0 0 3.6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M6 15c0-3.1 3.5-6 9.8-6"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ===================== Seitenleiste ===================== -->
+  <aside id="sidebar">
+    <div class="s-head">
+      <div class="logo-mark"><img src="/assets/nackedee-logo.png" alt="Nacke*Dei"></div>
+      <div class="brand"><b>Nacke<span class="brand-star">*</span>Dei</b><small>LOCAL AI · MCU</small></div>
+      <button id="btn-collapse" class="icon-btn ghost" title="Seitenleiste einklappen">
+        <svg class="ic"><use href="#i-chevron-left"/></svg>
+      </button>
+    </div>
+
+    <button id="btn-new" class="btn-primary wide">
+      <svg class="ic"><use href="#i-plus"/></svg><span>Neue Unterhaltung</span>
+    </button>
+
+    <nav class="s-nav" aria-label="Seitenleiste">
+      <details class="s-cat" id="cat-sessions" open>
+        <summary class="s-cat-head">
+          <span class="s-cat-ico"><svg class="ic sm"><use href="#i-chat"/></svg></span>
+          <span class="s-cat-title">Unterhaltungen</span>
+          <span id="sessions-count" class="s-cat-count">0</span>
+          <svg class="ic sm s-cat-chev"><use href="#i-chevron-down"/></svg>
+        </summary>
+        <div class="s-cat-body">
+          <div id="sessions" class="s-list"></div>
+        </div>
+      </details>
+
+      <details class="s-cat" id="cat-agents" open>
+        <summary class="s-cat-head">
+          <span class="s-cat-ico"><svg class="ic sm"><use href="#i-users"/></svg></span>
+          <span class="s-cat-title">Agenten</span>
+          <span id="agents-count" class="s-cat-count">0</span>
+          <svg class="ic sm s-cat-chev"><use href="#i-chevron-down"/></svg>
+        </summary>
+        <div class="s-cat-body">
+          <div id="agents" class="s-list"></div>
+          <button id="btn-agent-new" class="s-add" type="button">
+            <svg class="ic sm"><use href="#i-plus"/></svg><span>Agent anlegen</span>
+          </button>
+        </div>
+      </details>
+
+      <details class="s-cat" id="cat-notes" open>
+        <summary class="s-cat-head">
+          <span class="s-cat-ico"><svg class="ic sm"><use href="#i-file"/></svg></span>
+          <span class="s-cat-title">Ablage</span>
+          <span id="notes-count" class="s-cat-count">0</span>
+          <svg class="ic sm s-cat-chev"><use href="#i-chevron-down"/></svg>
+        </summary>
+        <div class="s-cat-body">
+          <div class="s-cat-tools">
+            <span id="notes-label-text" class="s-cat-note"><svg class="ic sm"><use href="#i-file"/></svg> data/notizen</span>
+            <button id="btn-refresh-notes" class="mini" title="Aktualisieren">
+              <svg class="ic sm"><use href="#i-refresh"/></svg>
+            </button>
+          </div>
+          <div id="notes" class="s-list"></div>
+        </div>
+      </details>
+
+      <button id="btn-commands" class="s-cat-head s-cmd-open" type="button" aria-haspopup="dialog" aria-controls="cmd-panel" aria-expanded="false">
+        <span class="s-cat-ico"><svg class="ic sm"><use href="#i-ear"/></svg></span>
+        <span class="s-cat-title">Custom Sprachbefehle</span>
+        <span id="cmd-count" class="s-cat-count">0</span>
+        <svg class="ic sm s-cat-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </button>
+
+      <details class="s-cat" id="cat-system">
+        <summary class="s-cat-head">
+          <span class="s-cat-ico"><svg class="ic sm"><use href="#i-settings"/></svg></span>
+          <span class="s-cat-title">System</span>
+          <svg class="ic sm s-cat-chev"><use href="#i-chevron-down"/></svg>
+        </summary>
+        <div class="s-cat-body">
+          <div class="s-links">
+            <button class="s-link" type="button" data-nav="settings">
+              <svg class="ic sm"><use href="#i-settings"/></svg><span>Einstellungen</span>
+            </button>
+            <button class="s-link" type="button" data-nav="terminal">
+              <svg class="ic sm"><use href="#i-terminal"/></svg><span>Terminal</span>
+            </button>
+            <button class="s-link" type="button" data-nav="member">
+              <svg class="ic sm"><use href="#i-user"/></svg><span>Mitgliederbereich</span>
+            </button>
+            <button class="s-link" type="button" data-nav="live">
+              <svg class="ic sm"><use href="#i-ear"/></svg><span>Live-Chat</span>
+            </button>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="s-foot">
+      <div class="s-meta"><span class="dot ok"></span><span>Lokal · privat · schnell</span></div>
+      <button id="btn-stop-all" class="danger-ghost">
+        <svg class="ic sm"><use href="#i-power"/></svg> Alles beenden
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== Hauptbereich ===================== -->
+  <main id="main">
+    <header id="topbar">
+      <div class="member-bar" id="member-bar">
+        <button id="member-bell" class="member-bell" type="button" title="Benachrichtigungen (lokal)" aria-label="Benachrichtigungen">
+          <svg class="ic"><use href="#i-bell"/></svg><span class="member-bell-dot" aria-hidden="true"></span>
+        </button>
+        <button id="member-trigger" class="member-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="member-menu" aria-label="Konto von world-if-weed">
+          <span class="member-avatar" aria-hidden="true">W</span>
+          <span class="member-greet"><small>Hey</small><b>world-if-weed</b></span>
+          <span class="member-caret" aria-hidden="true"><svg class="ic sm"><use href="#i-chevron-down"/></svg></span>
+        </button>
+        <div id="member-menu" class="member-menu" role="menu" aria-label="Members bar" hidden>
+          <div class="member-menu-head">
+            <span class="member-avatar lg" aria-hidden="true">W</span>
+            <div class="member-menu-id"><b>world-if-weed</b><small>Mitglied · Nacke*Dei</small></div>
+            <span class="member-live"><i aria-hidden="true"></i> LOKAL</span>
+          </div>
+          <div class="member-local-note"><svg class="ic sm"><use href="#i-globe"/></svg><span>Alle Bereiche bleiben lokal auf diesem Gerät.</span></div>
+          <ul class="member-list">
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="notifications"><svg class="ic"><use href="#i-bell"/></svg><span>Benachrichtigungen</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="profile"><svg class="ic"><use href="#i-user"/></svg><span>Profile</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="sessions"><svg class="ic"><use href="#i-calendar"/></svg><span>Meine Buchungen</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="gallery"><svg class="ic"><use href="#i-image"/></svg><span>Galerie</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="settings"><svg class="ic"><use href="#i-settings"/></svg><span>Einstellungen</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="rewards"><svg class="ic"><use href="#i-star"/></svg><span>Meine Prämien</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="public"><svg class="ic"><use href="#i-globe"/></svg><span>Neue öffentliche Seite</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="account"><svg class="ic"><use href="#i-user"/></svg><span>Mein Account</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="notifications"><svg class="ic"><use href="#i-bell"/></svg><span>Notifications</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="subscriptions"><svg class="ic"><use href="#i-refresh"/></svg><span>Meine Abo's</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="activity"><svg class="ic"><use href="#i-users"/></svg><span>Followers</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="activity"><svg class="ic"><use href="#i-heart"/></svg><span>„Gefällt mir”-Angaben - Blog</span></button></li>
+            <li><button class="mm-item" type="button" role="menuitem" data-mm="activity"><svg class="ic"><use href="#i-chat"/></svg><span>Blogkommentare</span></button></li>
+          </ul>
+          <div class="member-menu-sep" role="separator"></div>
+          <button class="mm-item mm-logout" type="button" role="menuitem" data-mm="logout"><svg class="ic"><use href="#i-power"/></svg><span>Abmelden</span></button>
+          <div class="member-menu-foot">
+            <button id="member-app-settings" class="mm-app-settings" type="button"><svg class="ic"><use href="#i-settings"/></svg> Nacke*Dei Einstellungen</button>
+          </div>
+        </div>
+      </div>
+      <button id="btn-menu" class="icon-btn" title="Seitenleiste (umschalten)">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+      <div class="top-title-wrap">
+        <div class="top-title-row">
+          <div id="top-title">Neue Unterhaltung</div>
+          <button id="top-agent" class="top-agent" type="button" title="Agent abwählen" hidden>
+            <span id="top-agent-emoji" aria-hidden="true">🤖</span>
+            <span id="top-agent-name" class="nm">Agent</span>
+            <span class="x" aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="top-sub">LOKAL · PRIVAT · MCU</div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-live" class="top-btn live-btn" type="button" title="Live-Chat starten · hören · sehen · sprechen" aria-pressed="false">
+          <svg class="ic"><use href="#i-ear"/></svg><span class="live-dot" aria-hidden="true"></span>
+        </button>
+        <button id="btn-cam" class="top-btn cam-btn" type="button" title="Live-Kamera (Iriun)" aria-controls="livecam" aria-expanded="false">
+          <svg class="ic"><use href="#i-video"/></svg><span class="cam-dot" aria-hidden="true"></span>
+        </button>
+        <button id="btn-terminal" class="top-btn" title="Terminal (Ctrl+`)">
+          <svg class="ic"><use href="#i-terminal"/></svg>
+        </button>
+        <button id="btn-voice" class="top-btn on" title="Stimme an/aus">
+          <svg class="ic"><use href="#i-vol"/></svg>
+        </button>
+        <button id="btn-search" class="top-btn" title="Websuche ein/aus">
+          <svg class="ic"><use href="#i-globe"/></svg>
+        </button>
+        <button id="btn-export" class="top-btn" title="Chat als Datei speichern">
+          <svg class="ic"><use href="#i-download"/></svg>
+        </button>
+        <button id="btn-settings" class="top-btn" title="Einstellungen">
+          <svg class="ic"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="ticker" class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-seq"><i></i>NACKE*DEI <em>·</em> LOKAL <em>·</em> PRIVAT <em>·</em> SCHNELL <em>·</em> MCU SPRACHEINGABE BEREIT <em>·</em> WORLD-IF-WEED <em>·</em> DEIN STICK. DEINE REGELN. <em>·</em></span>
+        <span class="ticker-seq"><i></i>NACKE*DEI <em>·</em> LOKAL <em>·</em> PRIVAT <em>·</em> SCHNELL <em>·</em> MCU SPRACHEINGABE BEREIT <em>·</em> WORLD-IF-WEED <em>·</em> DEIN STICK. DEINE REGELN. <em>·</em></span>
+      </div>
+    </div>
+
+    <section id="chat-pane">
+      <div id="messages"></div>
+
+      <footer id="composer">
+        <div id="img-strip"></div>
+        <div id="live-panel" class="mcu-panel live-panel" hidden aria-live="polite">
+          <span class="mcu-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="live-state" class="mcu-state">LIVE</span>
+          <span id="live-interim" class="mcu-interim"></span>
+          <span id="live-device" class="mcu-device"></span>
+          <button id="live-stop" class="mcu-stop" type="button" title="Live-Modus beenden">■ Stopp</button>
+        </div>
+        <div id="mcu-panel" class="mcu-panel" hidden aria-live="polite">
+          <span class="mcu-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="mcu-state" class="mcu-state">MCU bereit</span>
+          <span id="mcu-interim" class="mcu-interim"></span>
+          <span id="mcu-device" class="mcu-device"></span>
+          <span id="mcu-timer" class="mcu-timer">00:00</span>
+          <button id="mcu-stop" class="mcu-stop" type="button" title="MCU stoppen">■ Stopp</button>
+          <button id="mcu-dismiss" class="mcu-dismiss" type="button" title="Hinweis schließen" hidden>×</button>
+        </div>
+        <div class="composer-line">
+          <div class="wake-select-wrap">
+            <button id="wake-word-trigger" class="wake-select-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="wake-word-menu" title="Wake-Wort wählen">
+              <svg class="ic sm" aria-hidden="true"><use href="#i-ear"/></svg>
+              <span id="wake-word-current">Schatzie</span>
+              <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div id="wake-word-menu" class="wake-menu" role="menu" aria-label="Wake-Wort wählen" hidden>
+              <div class="wake-menu-head">Wake-Wort · Aktivierung</div>
+              <div id="wake-word-options" class="wake-menu-list"></div>
+              <button id="wake-custom-open" class="wake-menu-item wake-custom-open" type="button" role="menuitem">
+                <svg class="ic sm" aria-hidden="true"><use href="#i-plus"/></svg>
+                <span>Custom …</span>
+              </button>
+              <form id="wake-custom-form" class="wake-custom-form" hidden>
+                <label for="wake-custom-input">Eigener Wake-Befehl</label>
+                <input id="wake-custom-input" type="text" maxlength="48" placeholder="z. B. Hey Frida" autocomplete="off" spellcheck="false">
+                <p id="wake-custom-hint" class="wake-custom-hint">Kurz und deutlich sprechen – der Befehl wird direkt nach dem Wake-Wort erkannt.</p>
+                <div class="wake-custom-actions">
+                  <button id="wake-custom-cancel" class="btn-ghost" type="button">Abbrechen</button>
+                  <button id="wake-custom-save" class="btn-primary" type="submit">Übernehmen</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="quick-wrap">
+            <button id="quick-trigger" class="quick-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="quick-menu" title="Schnellaktionen" aria-label="Schnellaktionen">
+              <span class="quick-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <div id="quick-menu" class="quick-menu" role="menu" aria-label="Schnellaktionen" hidden>
+              <div class="quick-menu-head">Schnellaktionen</div>
+              <button class="quick-item" type="button" role="menuitem" data-q="Beschreibe das angehängte Bild so detailliert wie möglich: Inhalt, Text, Farben, Stimmung, Besonderheiten.">
+                <svg class="ic sm"><use href="#i-image"/></svg><span>Bild beschreiben</span>
+              </button>
+              <button class="quick-item" type="button" role="menuitem" data-q="Fasse den bisherigen Chat in fünf Stichpunkten zusammen.">
+                <svg class="ic sm"><use href="#i-list"/></svg><span>Zusammenfassen</span>
+              </button>
+              <button class="quick-item" type="button" role="menuitem" data-q="Welche aktuellen Infos gibt es dazu im Internet? Nutze die Websuche und belege deine Antwort mit Quellen.">
+                <svg class="ic sm"><use href="#i-globe"/></svg><span>Im Web nachschlagen</span>
+              </button>
+              <button class="quick-item" type="button" role="menuitem" data-q="Speichere die wichtigsten Punkte dieser Unterhaltung als Notiz-Datei auf dem Stick.">
+                <svg class="ic sm"><use href="#i-pin"/></svg><span>Als Notiz speichern</span>
+              </button>
+              <button id="quick-commands" class="quick-item" type="button" role="menuitem" aria-haspopup="dialog" aria-controls="cmd-panel">
+                <svg class="ic sm"><use href="#i-ear"/></svg><span>Custom Sprachbefehle</span>
+              </button>
+            </div>
+          </div>
+          <div class="c-row">
+            <button id="btn-attach" class="icon-btn" title="Bild anhängen (Vision)">
+              <svg class="ic"><use href="#i-attach"/></svg>
+            </button>
+            <button id="btn-mcu" class="icon-btn mcu-btn" type="button" title="MCU · Spracheingabe starten (Mikrofon)" aria-label="MCU Spracheingabe" aria-pressed="false">
+              <svg class="ic"><use href="#i-mic"/></svg>
+            </button>
+            <button id="btn-wake" class="icon-btn wake-btn" type="button" title="Sprachbefehl aktivieren" aria-label="Sprachbefehl aktivieren" aria-pressed="false">
+              <svg class="ic"><use href="#i-ear"/></svg>
+            </button>
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+            <textarea id="input" rows="1" placeholder="Nachricht an Nacke*Dei …"></textarea>
+            <button id="btn-stop" class="icon-btn stop" title="Antwort stoppen" hidden>
+              <svg class="ic"><use href="#i-stop"/></svg>
+            </button>
+            <button id="btn-send" class="send-btn" title="Senden">
+              <svg class="ic"><use href="#i-send"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="c-hint" id="footer-hint">Enter senden · Shift+Enter neue Zeile · MCU Mikrofon · 3-Punkt Schnellaktionen · Ctrl+` Terminal</div>
+      </footer>
+    </section>
+
+    <!-- ===================== Terminal (VS-Code-Stil) ===================== -->
+    <section id="terminal-pane" class="collapsed" aria-hidden="true">
+      <div id="terminal-resize" title="Höhe ziehen · Doppelklick = Standard"></div>
+      <div id="terminal-head">
+        <div class="term-tabs">
+          <span class="term-tab active"><span class="term-dot"></span> bash</span>
+        </div>
+        <div class="term-actions">
+          <button id="btn-term-clear" class="term-btn" title="Terminal leeren">
+            <svg class="ic sm"><use href="#i-clear"/></svg><span>Clear</span>
+          </button>
+          <button id="btn-term-restart" class="term-btn" title="Shell neu starten">
+            <svg class="ic sm"><use href="#i-refresh"/></svg>
+          </button>
+          <button id="btn-term-max" class="term-btn" title="Maximieren / wiederherstellen">
+            <svg class="ic sm"><use href="#i-max"/></svg>
+          </button>
+          <button id="btn-term-close" class="term-btn" title="Terminal schließen">
+            <svg class="ic sm"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="terminal"></div>
+    </section>
+
+    <footer id="statusbar">
+      <div class="sb-left">
+        <span id="ai-status" class="dot off"></span>
+        <span id="ai-status-txt">Modell: prüfe…</span>
+      </div>
+      <div class="sb-mid" id="sb-workspace">data/notizen</div>
+      <div class="sb-right">
+        <button id="btn-term-status" class="sb-btn">
+          <svg class="ic sm"><use href="#i-terminal"/></svg> Terminal <kbd>Ctrl+`</kbd>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Live-Kamera · Iriun: freies, verschiebbares Fenster -->
+  <aside id="livecam" class="livecam" aria-label="Live-Kamera" hidden>
+    <video id="lc-video" class="lc-video" autoplay playsinline muted></video>
+    <div class="lc-top" title="Ziehen zum Verschieben · Doppelklick setzt die Position zurück">
+      <span class="lc-grip" aria-hidden="true"></span>
+      <span id="lc-live" class="lc-live"><i aria-hidden="true"></i><b>KAMERA</b></span>
+      <span id="lc-title" class="lc-title">IRIUN WEBCAM</span>
+      <span id="lc-state" class="lc-state">prüfe …</span>
+      <button id="lc-close" class="lc-x" type="button" title="Live-Fenster schließen" aria-label="Live-Fenster schließen">×</button>
+    </div>
+    <div id="lc-placeholder" class="lc-placeholder">
+      <svg class="ic lc-ico"><use href="#i-video"/></svg>
+      <b id="lc-ph-title">Kamera bereit</b>
+      <small id="lc-ph-sub">Iriun starten und Handy verbinden.</small>
+      <button id="lc-iriun" class="lc-ph-btn" type="button" hidden>▶ Iriun starten</button>
+      <button id="lc-start" class="lc-ph-btn primary" type="button">Kamera verbinden</button>
+    </div>
+    <div id="lc-error" class="lc-error" hidden></div>
+    <div class="lc-bottom">
+      <div class="lc-device-row">
+        <svg class="ic sm"><use href="#i-video"/></svg>
+        <select id="lc-device" class="lc-device" aria-label="Kamera auswählen">
+          <option value="">Automatisch · Iriun bevorzugt</option>
+        </select>
+      </div>
+      <div class="lc-actions">
+        <button id="lc-toggle" class="lc-btn" type="button" title="Kamera starten/stoppen">
+          <svg class="ic sm"><use href="#i-power"/></svg><span>Start</span>
+        </button>
+        <button id="lc-snap" class="lc-btn" type="button" title="Foto aufnehmen und anhängen" disabled>
+          <svg class="ic sm"><use href="#i-camera"/></svg><span>Foto</span>
+        </button>
+        <button id="lc-analyze" class="lc-btn" type="button" title="Foto aufnehmen und KI analysieren lassen" disabled>
+          <svg class="ic sm"><use href="#i-bolt"/></svg><span>KI</span>
+        </button>
+        <button id="lc-auto" class="lc-btn" type="button" title="KI-Auto: regelmäßig ein Bild analysieren" aria-pressed="false" disabled>
+          <svg class="ic sm"><use href="#i-refresh"/></svg><span>Auto</span>
+        </button>
+      </div>
+      <div id="lc-foot" class="lc-foot">Iriun · Handy im selben WLAN</div>
+    </div>
+    <div id="lc-resize" class="lc-resize" title="Größe ändern" aria-hidden="true"></div>
+  </aside>
+</div>
+
+<!-- ===================== Einstellungen ===================== -->
+<div id="settings-modal" class="modal hidden">
+  <div class="m-card set-card" role="dialog" aria-modal="true" aria-labelledby="set-pane-title">
+    <aside class="set-side">
+      <div class="set-brand">
+        <h2>Einstellungen</h2>
+        <p>Nacke*Dei · lokal &amp; privat</p>
+      </div>
+
+      <label class="set-search" for="set-search">
+        <svg class="ic sm" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="set-search" type="search" placeholder="Suchen …" autocomplete="off" spellcheck="false">
+      </label>
+
+      <nav class="set-nav" id="set-nav" aria-label="Einstellungsbereiche">
+        <span class="set-nav-cap">Chat &amp; Medien</span>
+        <button type="button" class="set-nav-item active" data-pane="pane-allgemein">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-settings"/></svg><span>Allgemein</span>
+        </button>
+        <button type="button" class="set-nav-item" data-pane="pane-voice">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-vol"/></svg><span>Stimme &amp; TTS</span>
+        </button>
+        <button type="button" class="set-nav-item" data-pane="pane-mcu">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-mic"/></svg><span>Spracheingabe</span>
+        </button>
+        <button type="button" class="set-nav-item" data-pane="pane-live">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-camera"/></svg><span>Kamera &amp; Live</span>
+        </button>
+        <span class="set-nav-cap">Werkzeuge</span>
+        <button type="button" class="set-nav-item" data-pane="pane-search">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-globe"/></svg><span>Websuche</span>
+        </button>
+        <button type="button" class="set-nav-item" data-pane="pane-files">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-mcp"/></svg><span>Dateien &amp; MCP</span>
+        </button>
+        <button type="button" class="set-nav-item" data-pane="pane-terminal">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-terminal"/></svg><span>Terminal</span>
+        </button>
+        <span class="set-nav-cap">System</span>
+        <button type="button" class="set-nav-item" data-pane="pane-advanced">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-bolt"/></svg><span>Erweitert</span>
+        </button>
+      </nav>
+
+      <div class="set-side-foot">
+        <span class="dot ok"></span><span>Lokal · privat · kein Cloud-Zwang</span>
+      </div>
+    </aside>
+
+    <section class="set-main">
+      <header class="set-head">
+        <div>
+          <h2 id="set-pane-title">Allgemein</h2>
+          <p id="set-pane-sub">Chat, Modell und Grundverhalten</p>
+        </div>
+        <button id="settings-x" class="icon-btn ghost" type="button" title="Schließen">
+          <svg class="ic"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="set-scroll" id="set-scroll">
+        <!-- Allgemein -->
+        <section class="set-pane" data-pane="pane-allgemein" data-title="Allgemein" data-sub="Chat, Modell und Grundverhalten" id="pane-allgemein">
+          <div class="set-group" id="sec-chat">
+            <div class="set-group-head">
+              <h3>💬 Chat &amp; Modell</h3>
+              <p>Persönlichkeit, Kontextfenster und Sampling für alle Antworten.</p>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="set-persona">
+                <b>Persönlichkeit</b>
+                <small>Wird benutzt, wenn keine SOUL.md/AGENTS.md gefunden wird.</small>
+              </label>
+              <div class="set-control wide">
+                <textarea id="set-persona" rows="5" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-model-name">
+                <b>Modell-Anzeigename</b>
+                <small>Name, der in der Statusleiste angezeigt wird.</small>
+              </label>
+              <div class="set-control"><input id="set-model-name" type="text" spellcheck="false"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-ctx-msg">
+                <b>Alte Nachrichten im Kontext</b>
+                <small>Wie viele bisherige Nachrichten mitgeschickt werden (1–50).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-ctx-msg" type="number" min="1" max="50" value="10"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-max-tokens">
+                <b>Max. Antwortlänge</b>
+                <small>Obergrenze in Tokens (64–4096).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-max-tokens" type="number" min="64" max="4096" value="1024"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-temperature">
+                <b>Temperature</b>
+                <small>Höher = kreativer, niedriger = sachlicher (0–2).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-temperature" type="number" min="0" max="2" step="0.05" value="0.7"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-top-k">
+                <b>Top-K</b>
+                <small>Auswahlbreite der wahrscheinlichsten Tokens (1–128).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-top-k" type="number" min="1" max="128" value="64"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-top-p">
+                <b>Top-P</b>
+                <small>Nucleus-Sampling; 0,95 ist ein guter Standard (0,05–1).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-top-p" type="number" min="0.05" max="1" step="0.01" value="0.95"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-repeat">
+                <b>Repeat-Penalty</b>
+                <small>Bestraft Wiederholungen; 1,1 verhindert Schleifen (1–2).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-repeat" type="number" min="1" max="2" step="0.05" value="1.1"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-text-model">
+                <b>Text-Modell für Textchats</b>
+                <small>Nur einschalten, wenn auf dem Text-Port ein zweites Modell läuft. Sonst antwortet dasselbe Modell auf der GPU — das ist der schnelle Weg.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-text-model" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-no-think">
+                <b>Denkprozess abschalten</b>
+                <small>Empfohlen: schnellere und saubere Antworten ohne sichtbaren Denkblock.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-no-think" type="checkbox"><span></span></label></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stimme & TTS -->
+        <section class="set-pane" data-pane="pane-voice" data-title="Stimme &amp; TTS" data-sub="edge-tts kostenlos · TTSForFree optional" id="pane-voice" hidden>
+          <div class="set-group" id="sec-ttsforfree">
+            <div class="set-group-head">
+              <h3>☁️ TTSForFree <span class="set-tag">optional · Cloud · Credits</span></h3>
+              <p>Zusätzliche Cloud-Stimmen. Der API-Key bleibt ausschließlich auf dem Server.</p>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="t4f-status" class="t4f-box">Status wird geprüft …</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-on">
+                <b>TTSForFree für Antworten verwenden</b>
+                <small>Optional · verbraucht Credits.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-t4f-on" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-lang"><b>Sprache</b></label>
+              <div class="set-control"><select id="set-t4f-lang"><option value="">Sprachen werden geladen …</option></select></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-type"><b>Stimmentyp</b></label>
+              <div class="set-control">
+                <select id="set-t4f-type">
+                  <option value="singlevoice">Single Voice · CreateBy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="t4f-meta" class="t4f-meta">Maximallänge wird geladen …</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-voice">
+                <b>Stimme</b>
+                <small>Favoriten und eigene Stimmen zuerst.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-t4f-voice"><option value="">Erst Sprache wählen …</option></select>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="t4f-reload" class="btn-ghost" type="button">↻ Live-Daten neu laden</button>
+                <button id="t4f-recommend" class="btn-ghost" type="button">✨ Junge deutsche Frauenstimme</button>
+                <button id="t4f-preview" class="btn-ghost" type="button">▶ Vorschau</button>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="t4f-detail" class="t4f-detail">Noch keine Stimme ausgewählt.</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-fallback">
+                <b>Bei Cloud-Fehler automatisch edge-tts verwenden</b>
+                <small>Fällt kostenlos auf die lokale Stimme zurück.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-t4f-fallback" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-pitch-on">
+                <b>Pitch senden</b>
+                <small>Nur wenn die Stimme ihn unterstützt.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-t4f-pitch-on" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-t4f-pitch">
+                <b>Pitch</b>
+                <small>Tonhöhe der Cloud-Stimme.</small>
+              </label>
+              <div class="set-control">
+                <input id="set-t4f-pitch" type="range" min="-100" max="100" step="5" value="0">
+                <span id="t4f-pitch-out" class="set-value">0</span>
+              </div>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="t4f-text">
+                <b>Testtext für CreateBy</b>
+                <small>Kurzer Text, um Stimme und Kosten zu testen.</small>
+              </label>
+              <div class="set-control wide">
+                <textarea id="t4f-text" rows="3" placeholder="Schreibe einen kurzen Text, um Stimme und Kosten zu testen …"></textarea>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="t4f-generate" class="btn-primary" type="button">🎙 Testaudio erzeugen</button>
+                <button id="t4f-cancel" class="btn-ghost" type="button" hidden>Polling stoppen</button>
+                <button id="t4f-retry" class="btn-ghost" type="button" hidden>Status erneut prüfen</button>
+                <button id="t4f-reset" class="btn-ghost" type="button" hidden>Auftrag vergessen</button>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide">
+                <div id="t4f-job" class="t4f-job" hidden></div>
+                <audio id="t4f-audio" controls hidden></audio>
+                <a id="t4f-download" class="t4f-download" href="#" download hidden>⬇ Audio herunterladen</a>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide">
+                <details class="m-adv">
+                  <summary>Erweitert: Polling-Timeout, Job-ID, letzte Cloud-Aufträge</summary>
+                  <div class="m-row2">
+                    <label>Polling-Timeout (Sekunden, 60–1800)
+                      <input id="set-t4f-timeout" type="number" min="60" max="1800" value="600">
+                    </label>
+                    <label>Gespeicherte Job-ID
+                      <input id="t4f-jobid" type="text" readonly placeholder="—">
+                    </label>
+                  </div>
+                  <div class="t4f-actions">
+                    <button id="t4f-history" class="btn-ghost" type="button">↻ Letzte Aufträge laden</button>
+                  </div>
+                  <div id="t4f-history-list" class="t4f-history">Noch nicht geladen.</div>
+                </details>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Der API-Key bleibt ausschließlich in <code>.env</code> auf dem Server. Stimmen-Tokens werden exakt so gespeichert, wie die API sie liefert; Favoriten und eigene Stimmen stehen in separaten Gruppen vor dem Katalog.</p>
+            </div>
+          </div>
+
+          <div class="set-group" id="sec-edge-tts">
+            <div class="set-group-head">
+              <h3>🔊 Stimme (edge-tts · kostenlos)</h3>
+              <p>Neuralstimme von Microsoft Edge – ohne Konto, aber mit Internet.</p>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-voice-on">
+                <b>Stimme aktiv</b>
+                <small>Antworten werden automatisch vorgelesen.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-voice-on" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-voice">
+                <b>Stimme</b>
+                <small>Deutsch, österreichisch oder schweizerisch.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-voice">
+                  <option value="de-DE-TanjaNeural" selected>Tanja · deutsch, weiblich · empfohlen</option>
+                  <option value="de-DE-ChristophNeural">Christoph · deutsch, männlich</option>
+                  <option value="de-AT-IngridNeural">Ingrid · österreichisch, weiblich</option>
+                  <option value="de-AT-JonasNeural">Jonas · österreichisch, männlich</option>
+                  <option value="de-CH-LeniNeural">Leni · schweizerisch, weiblich</option>
+                  <option value="de-CH-JanNeural">Jan · schweizerisch, männlich</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-rate">
+                <b>Sprechtempo</b>
+                <small>Leicht lebendiger klingt oft natürlicher.</small>
+              </label>
+              <div class="set-control">
+                <input id="set-rate" type="range" min="-20" max="60" step="5" value="5">
+                <span id="rate-out" class="set-value">+5%</span>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="tts-preview" class="btn-ghost" type="button">▶ Kostenlose Stimme testen</button>
+                <span id="tts-preview-status" class="t4f-meta" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="tts-preview-player" class="tts-preview-player"><div class="bft"></div></div></div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Kostenlos und ohne Konto: Die Neuralstimme kommt von Microsoft Edge (edge-tts) und braucht Internet. Tanja ist die aktuelle deutsche Frauenstimme; das leichte +5&nbsp;% Tempo klingt frischer. Offline springt die Roboterstimme espeak-ng ein. Die Cloud TTSForFree ist optional und verbraucht Credits.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spracheingabe -->
+        <section class="set-pane" data-pane="pane-mcu" data-title="Spracheingabe" data-sub="Mikrofon, Diktat und Wake-Word" id="pane-mcu" hidden>
+          <div class="set-group" id="sec-mcu">
+            <div class="set-group-head">
+              <h3>🎙 MCU · Mikrofon &amp; Spracheingabe</h3>
+              <p>Diktat ins Eingabefeld, optional mit automatischem Senden und Wake-Word.</p>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="mcu-support" class="t4f-box">Browser und Mikrofon werden geprüft …</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-mcu-device">
+                <b>Mikrofon für MCU &amp; Sprachbefehl</b>
+                <small>Standard-Mikrofon des Systems oder ein bestimmtes Gerät.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-mcu-device">
+                  <option value="">Standard-Mikrofon (System)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-mcu-lang">
+                <b>Erkennungssprache</b>
+                <small>Sprache, die der Browser für das Diktat erwartet.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-mcu-lang">
+                  <option value="de-DE">Deutsch (Deutschland)</option>
+                  <option value="de-AT">Deutsch (Österreich)</option>
+                  <option value="de-CH">Deutsch (Schweiz)</option>
+                  <option value="en-US">English (US)</option>
+                  <option value="en-GB">English (UK)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-mcu-autosend">
+                <b>Nach Stopp automatisch senden</b>
+                <small>Die erkannte Sprache geht direkt als Nachricht raus.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-mcu-autosend" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-wake-enabled">
+                <b><span id="set-wake-word-label">„Schatzie“</span> Sprachbefehl aktivieren</b>
+                <small>Wake-Wort startet das Diktat direkt ins Eingabefeld. Das Wort wählst du in der Eingabeleiste.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-wake-enabled" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="mcu-permission" class="btn-ghost" type="button">🎙 Mikrofon freigeben</button>
+                <button id="mcu-refresh-devices" class="btn-ghost" type="button">↻ Geräte prüfen</button>
+                <button id="mcu-test" class="btn-ghost" type="button">● MCU testen</button>
+                <button id="mcu-test-stop" class="btn-ghost" type="button" hidden>■ Test stoppen</button>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="mcu-devices" class="mcu-devices">Noch keine Mikrofon-Geräte geladen.</div></div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide">
+                <div id="mcu-settings-status" class="t4f-meta">MCU-Status: bereit.</div>
+                <div id="wake-status" class="t4f-meta" role="status" aria-live="polite" style="margin-top:7px">Sprachbefehl: aus.</div>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Die Spracheingabe nutzt die SpeechRecognition des Browsers (Chrome/Edge empfohlen; ab Version 135 kann gezielt der Ton des gewählten Mikrofons verarbeitet werden). Der Ton wird vom Browser-Sprachdienst verarbeitet; der TTSForFree-API-Key ist nicht beteiligt. Sage dein Wake-Wort – Standard <b>„Schatzie“</b> (auch „Hey Schatzie“ oder „Schatzi“) – oder wähle in der Eingabeleiste ein anderes Wort bzw. <b>Custom</b>. Das Diktat startet direkt ins Eingabefeld und stoppt nach 3 Sekunden Stille. Ältere Browser fallen auf das Standard-Mikrofon des Systems zurück.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kamera & Live -->
+        <section class="set-pane" data-pane="pane-live" data-title="Kamera &amp; Live" data-sub="Iriun, Bilder und Dauerzuhören" id="pane-live" hidden>
+          <div class="set-group" id="sec-camera">
+            <div class="set-group-head">
+              <h3>📷 Live-Kamera · Iriun</h3>
+              <p>Das Handy als echte Webcam – lokal über v4l2loopback eingebunden.</p>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="cam-settings-status" class="t4f-box">Iriun-Status wird geprüft …</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-cam-device">
+                <b>Kamera-Gerät</b>
+                <small>Automatisch bevorzugt Iriun, sonst das erste verfügbare Gerät.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-cam-device">
+                  <option value="">Automatisch · Iriun bevorzugt</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-cam-interval">
+                <b>KI-Auto-Intervall</b>
+                <small>Wie oft im Auto-Modus ein frisches Bild an die KI geht.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-cam-interval">
+                  <option value="10">10 Sekunden</option>
+                  <option value="15">15 Sekunden</option>
+                  <option value="20">20 Sekunden</option>
+                  <option value="30">30 Sekunden</option>
+                  <option value="45">45 Sekunden</option>
+                  <option value="60" selected>60 Sekunden (Standard)</option>
+                  <option value="90">90 Sekunden</option>
+                  <option value="120">2 Minuten</option>
+                  <option value="300">5 Minuten</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-cam-auto-default">
+                <b>KI-Auto nach Kamerastart aktivieren</b>
+                <small>Standard: alle 60 Sekunden ein Bild.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-cam-auto-default" type="checkbox" checked><span></span></label></div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="cam-open" class="btn-ghost" type="button">📷 Live-Fenster öffnen</button>
+                <button id="cam-start-iriun" class="btn-ghost" type="button">▶ Iriun starten</button>
+                <button id="cam-stop-iriun" class="btn-ghost" type="button">■ Iriun stoppen</button>
+                <button id="cam-refresh" class="btn-ghost" type="button">↻ Geräte prüfen</button>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Die Handy-Kamera wird über den Iriun-Empfänger als Webcam eingebunden. Das Live-Fenster bleibt lokal; Fotos werden nur auf deinen Klick oder im aktiven KI-Auto-Modus an das lokale Vision-Modell geschickt. Der TTSForFree-Key ist nicht beteiligt.</p>
+            </div>
+          </div>
+
+          <div class="set-group" id="sec-live">
+            <div class="set-group-head">
+              <h3>🔴 Live-Gespräch · hören · sehen · sprechen</h3>
+              <p>Freihändiges Gespräch wie im Sprachmodus der Grok-App – einfach reden, jederzeit unterbrechen.</p>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-control wide"><div id="live-settings-status" class="t4f-box">Live-Modus: bereit.</div></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-camera">
+                <b>Kamerabild mitschicken</b>
+                <small>Bei jeder Spracheingabe im Live-Modus ein frisches Bild senden.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-live-camera" type="checkbox" checked><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-autostart">
+                <b>Live-Modus automatisch starten</b>
+                <small>Nach dem Seitenstart aktiv – Mikrofon- und Kamera-Freigabe nötig.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-live-autostart" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-bargein">
+                <b>Unterbrechen erlaubt</b>
+                <small>Einfach losreden, während die KI spricht – sie verstummt und hört zu. Mit Lautsprechern ohne Echo-Unterdrückung ggf. ausschalten.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-live-bargein" type="checkbox" checked><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-short">
+                <b>Kurze Gesprächsantworten</b>
+                <small>1–3 gesprochene Sätze statt langer Chat-Texte (überstimmt die Längenregeln aus AGENTS.md nur im Live-Gespräch).</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-live-short" type="checkbox" checked><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-captions">
+                <b>Untertitel anzeigen</b>
+                <small>Deine Worte und die Antwort live im Gesprächsfenster mitlesen.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-live-captions" type="checkbox" checked><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-pause">
+                <b>Sprechpause bis zum Senden</b>
+                <small>Wie lange du still sein musst, bis deine Frage automatisch abgeschickt wird.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-live-pause">
+                  <option value="700">0,7 s · sehr flott</option>
+                  <option value="900">0,9 s · flott</option>
+                  <option value="1100" selected>1,1 s (Standard)</option>
+                  <option value="1400">1,4 s · entspannt</option>
+                  <option value="1800">1,8 s · viel Bedenkzeit</option>
+                  <option value="2500">2,5 s · sehr langsam</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-live-voice">
+                <b>Stimme im Live-Gespräch</b>
+                <small>Schnelle edge-Stimme, Satz für Satz gestreamt. Standard = Stimme aus „Stimme &amp; TTS“.</small>
+              </label>
+              <div class="set-control">
+                <select id="set-live-voice">
+                  <option value="">Standardstimme</option>
+                  <option value="de-DE-TanjaNeural">Tanja · Deutschland</option>
+                  <option value="de-DE-ChristophNeural">Christoph · Deutschland</option>
+                  <option value="de-AT-IngridNeural">Ingrid · Österreich</option>
+                  <option value="de-AT-JonasNeural">Jonas · Österreich</option>
+                  <option value="de-CH-LeniNeural">Leni · Schweiz</option>
+                  <option value="de-CH-JanNeural">Jan · Schweiz</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <div class="set-actions t4f-actions">
+                <button id="live-open" class="btn-primary" type="button">● Live-Gespräch starten</button>
+                <button id="live-close" class="btn-ghost" type="button">■ Live-Gespräch beenden</button>
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Das Live-Gespräch öffnet ein Vollbild-Fenster wie ein Anruf: Es hört dauerhaft zu, schickt nach der Sprechpause automatisch ab (auf Wunsch mit frischem Kamerabild) und spricht die Antwort Satz für Satz, schon während die KI noch schreibt. Du kannst jederzeit dazwischenreden oder auf die Kugel tippen. „Stopp“ bringt sie zum Schweigen, „Gespräch beenden“ legt auf. Werkzeuge (Notizen, Dateien, MCP) sind im Gespräch aus, damit die Antworten schnell bleiben – dafür den normalen Chat nutzen. Die Spracherkennung nutzt den Sprachdienst von Chrome/Edge, die Stimme kommt von edge-tts; das Modell selbst bleibt lokal.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Websuche -->
+        <section class="set-pane" data-pane="pane-search" data-title="Websuche" data-sub="Standard, Treffer und Quellen" id="pane-search" hidden>
+          <div class="set-group" id="sec-search">
+            <div class="set-group-head">
+              <h3>🌐 Websuche</h3>
+              <p>Aktuelle Informationen aus dem Netz, nur wenn du sie einschaltest.</p>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-search-on">
+                <b>Websuche standardmäßig aktiv</b>
+                <small>Der 🌐-Schalter oben bleibt eingeschaltet.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-search-on" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-results">
+                <b>Treffer pro Suche</b>
+                <small>Wie viele Ergebnisse die KI als Quellen bekommt (1–10).</small>
+              </label>
+              <div class="set-control narrow"><input id="set-results" type="number" min="1" max="10" value="5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dateien & MCP -->
+        <section class="set-pane" data-pane="pane-files" data-title="Dateien &amp; MCP" data-sub="Ablageordner und Werkzeuge" id="pane-files" hidden>
+          <div class="set-group" id="sec-files">
+            <div class="set-group-head">
+              <h3>🗂 Dateien &amp; Ablage</h3>
+              <p>Alle Datei-Aktionen bleiben auf diesen Ordner begrenzt.</p>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="set-files-ws">
+                <b>Ablage-Ordner für Datei-Werkzeuge</b>
+                <small>Leer = KI-Chat/data/notizen. Absoluter Pfad oder relativ zum KI-Chat-Ordner.</small>
+              </label>
+              <div class="set-control wide">
+                <input id="set-files-ws" type="text" placeholder="z. B. data/notizen oder ein absoluter Pfad" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Alle Datei-Aktionen ([[SCHREIBE]], [[VERSCHIEBE]], [[LOESCHE]] und MCP-Datei-Tools) sind sicher auf diesen Ordner begrenzt.</p>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-head">
+              <h3>🔌 MCP-Server</h3>
+              <p>Werkzeuge für Nacke*Dei – lokal gestartet oder per HTTP erreichbar.</p>
+            </div>
+
+            <div class="set-row col">
+              <div class="set-copy"><b>Verbundene Server</b><small>Status, Werkzeuge und Verbindung auf einen Blick.</small></div>
+              <div class="set-control wide"><div id="mcp-list" class="mcp-list">—</div></div>
+            </div>
+
+            <div class="set-row col">
+              <div class="set-copy"><b>Server verwalten</b><small>Einträge bearbeiten, hinzufügen und anschließend speichern.</small></div>
+              <div class="set-control wide">
+                <div id="mcp-editor"></div>
+                <div class="set-actions" style="margin-top:8px">
+                  <button id="mcp-add" class="btn-ghost" type="button">＋ Server hinzufügen</button>
+                  <button id="mcp-save" class="btn-ghost" type="button">🔌 Speichern &amp; verbinden</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Terminal -->
+        <section class="set-pane" data-pane="pane-terminal" data-title="Terminal" data-sub="Lokale Shell mit deinen Rechten" id="pane-terminal" hidden>
+          <div class="set-group" id="sec-terminal">
+            <div class="set-group-head">
+              <h3>&gt;_ Terminal</h3>
+              <p>Echte Linux-Shell, ausschließlich lokal über 127.0.0.1 erreichbar.</p>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-terminal-on">
+                <b>Integriertes System-Terminal aktiv</b>
+                <small>Öffnet sich mit Ctrl+` direkt in der Oberfläche.</small>
+              </label>
+              <div class="set-control"><label class="switch"><input id="set-terminal-on" type="checkbox"><span></span></label></div>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="set-terminal-cwd">
+                <b>Startordner</b>
+                <small>Leer = KI-Chat-Ordner. Absoluter Pfad oder ~/… ist möglich.</small>
+              </label>
+              <div class="set-control wide">
+                <input id="set-terminal-cwd" type="text" placeholder="z. B. ~/Schreibtisch" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Echte Linux-Shell mit deinen Benutzerrechten. Nur lokal über 127.0.0.1 erreichbar.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Erweitert -->
+        <section class="set-pane" data-pane="pane-advanced" data-title="Erweitert" data-sub="Ports, Kontexte und Seelen-Dateien" id="pane-advanced" hidden>
+          <div class="set-group" id="sec-advanced">
+            <div class="set-group-head">
+              <h3>🛠 Ports &amp; Kontexte</h3>
+              <p>Änderungen wirken erst nach einem Neustart von start.sh.</p>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-port-ai"><b>Vision-Port (LLaVA)</b><small>Port des Bild-Modells.</small></label>
+              <div class="set-control narrow"><input id="set-port-ai" type="number" min="1024" max="65535" value="8080"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-port-text"><b>Text-Port (Gemma)</b><small>Port des Text-Modells.</small></label>
+              <div class="set-control narrow"><input id="set-port-text" type="number" min="1024" max="65535" value="8081"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-port-web"><b>Web-Port</b><small>Port dieser Oberfläche.</small></label>
+              <div class="set-control narrow"><input id="set-port-web" type="number" min="1024" max="65535" value="8090"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-ctx-ai"><b>Vision-Kontext</b><small>Kontextfenster des Bild-Modells (512–32768).</small></label>
+              <div class="set-control narrow"><input id="set-ctx-ai" type="number" min="512" max="32768" value="4096"></div>
+            </div>
+
+            <div class="set-row">
+              <label class="set-copy" for="set-ctx-text"><b>Text-Kontext</b><small>Kontextfenster des Text-Modells (512–32768).</small></label>
+              <div class="set-control narrow"><input id="set-ctx-text" type="number" min="512" max="32768" value="8192"></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-head">
+              <h3>📜 Seelen-Dateien</h3>
+              <p>Optionale Dateien für Charakter und Arbeitsregeln.</p>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="set-soul"><b>SOUL.md (Charakter)</b><small>Leer lassen, um die Persönlichkeit aus config.json zu verwenden.</small></label>
+              <div class="set-control wide"><input id="set-soul" type="text" spellcheck="false" placeholder="../SOUL.md"></div>
+            </div>
+
+            <div class="set-row col">
+              <label class="set-copy" for="set-agents"><b>AGENTS.md (Arbeitsregeln)</b><small>Zusätzliche Regeln für alle Antworten.</small></label>
+              <div class="set-control wide"><input id="set-agents" type="text" spellcheck="false" placeholder="../AGENTS.md"></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-head">
+              <h3>ℹ️ Hinweis</h3>
+              <p>Konfiguration und Agenten liegen ausschließlich lokal in <code>config.json</code>.</p>
+            </div>
+            <div class="set-row solo">
+              <p class="m-sub" style="margin:0">Einstellungen werden in <code>config.json</code> gespeichert. Ports, Kontexte und Seelen-Dateien wirken erst nach einem Neustart über <code>start.sh</code>. Der alte USB-Ordner bleibt unangetastet.</p>
+            </div>
+          </div>
+        </section>
+
+        <div id="set-empty" class="set-empty" hidden>Keine Einstellungen gefunden. Versuche einen anderen Suchbegriff.</div>
+      </div>
+
+      <footer class="set-foot">
+        <p class="set-foot-hint">Gespeichert wird lokal in <code>config.json</code>. Ports/Kontexte/Seelen-Dateien wirken erst nach Neustart.</p>
+        <button id="set-cancel" class="btn-ghost" type="button">Abbrechen</button>
+        <button id="set-save" class="btn-primary" type="button">Speichern</button>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== Agent anlegen / bearbeiten ===================== -->
+<div id="agent-modal" class="modal hidden">
+  <div class="m-card agent-card" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+    <div class="m-head">
+      <div>
+        <h2 id="agent-modal-title">Agent anlegen</h2>
+        <p>Eigenes Profil · Aufgaben · MCPs</p>
+      </div>
+      <button id="agent-x" class="icon-btn ghost" type="button" title="Schließen">
+        <svg class="ic"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <input id="agent-id" type="hidden">
+
+    <div class="m-row2">
+      <label>Name des Agenten
+        <input id="agent-name" type="text" maxlength="80" placeholder="z. B. Recherche-Agent" spellcheck="false">
+      </label>
+      <label>Symbol (Emoji)
+        <input id="agent-emoji" type="text" maxlength="8" placeholder="🤖" spellcheck="false">
+      </label>
+    </div>
+
+    <div class="m-sec">Profil &amp; Persönlichkeit</div>
+    <label>Eigenes Profil (ersetzt die Standard-Persönlichkeit)
+      <textarea id="agent-profile" rows="5" placeholder="Du bist … Beschreibe Rolle, Ton und Verhalten des Agenten."></textarea>
+    </label>
+    <label class="m-check"><input id="agent-keep-persona" type="checkbox"> Basis-Persönlichkeit (SOUL.md / AGENTS.md) zusätzlich laden</label>
+    <p class="m-sub">Leer lassen = Standard-Persönlichkeit von Nacke*Dei. Mit eigenem Profil arbeitet der Agent nur mit diesem Text, solange die Basis-Persönlichkeit nicht zusätzlich aktiviert ist.</p>
+
+    <div class="m-sec">Aufgaben &amp; Regeln</div>
+    <label>Was soll dieser Agent tun?
+      <textarea id="agent-tasks" rows="4" placeholder="z. B. Prüfe jede Antwort auf Quellen. Antworte nur mit konkreten Fakten und nenne Unsicherheiten."></textarea>
+    </label>
+    <p class="m-sub">Die Aufgaben werden bei jeder Nachricht als verbindlicher Block an den System-Prompt angehängt.</p>
+
+    <div class="m-sec">MCP-Server</div>
+    <div id="agent-mcp-list" class="agent-mcp-list"></div>
+    <div class="t4f-actions">
+      <button id="agent-mcp-all" class="btn-ghost" type="button">Alle auswählen</button>
+      <button id="agent-mcp-none" class="btn-ghost" type="button">Keine</button>
+    </div>
+    <p class="m-sub">Nur ausgewählte MCP-Server stehen diesem Agenten zur Verfügung. Die Server selbst verwaltest du unter Einstellungen → Dateien &amp; MCP.</p>
+
+    <div class="m-actions">
+      <button id="agent-cancel" class="btn-ghost" type="button">Abbrechen</button>
+      <button id="agent-save" class="btn-primary" type="button">Agent speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Mitgliederbereich (lokal) ===================== -->
+<div id="member-area" class="modal hidden" aria-hidden="true">
+  <div class="m-card ma-card" role="dialog" aria-modal="true" aria-labelledby="ma-title">
+    <div class="m-head ma-head">
+      <div class="ma-head-id">
+        <span class="member-avatar lg" aria-hidden="true">W</span>
+        <div>
+          <h2 id="ma-title">Mitgliederbereich</h2>
+          <p>world-if-weed · lokal &amp; privat</p>
+        </div>
+      </div>
+      <button id="member-area-x" class="icon-btn ghost" type="button" title="Schließen">
+        <svg class="ic"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="ma-tabs" role="tablist" aria-label="Mitgliederbereich">
+      <button class="ma-tab active" type="button" role="tab" aria-selected="true" data-ma-tab="overview">Übersicht</button>
+      <button class="ma-tab" type="button" role="tab" aria-selected="false" data-ma-tab="gallery">Galerie</button>
+      <button class="ma-tab" type="button" role="tab" aria-selected="false" data-ma-tab="notes">Notizen</button>
+      <button class="ma-tab" type="button" role="tab" aria-selected="false" data-ma-tab="sessions">Sitzungen</button>
+      <button class="ma-tab" type="button" role="tab" aria-selected="false" data-ma-tab="settings">Einstellungen</button>
+    </div>
+
+    <section id="ma-overview" class="ma-panel" role="tabpanel" data-ma-panel="overview">
+      <div id="ma-profile" class="ma-profile">
+        <div class="ma-profile-main">
+          <span class="member-avatar lg" aria-hidden="true">W</span>
+          <div><b>world-if-weed</b><small>Lokales Profil · Nacke*Dei</small></div>
+        </div>
+        <span class="member-live"><i aria-hidden="true"></i> LOKAL</span>
+      </div>
+
+      <div id="ma-notifications" class="ma-block">
+        <div class="ma-block-head">Benachrichtigungen <span class="ma-badge">lokal</span></div>
+        <div id="ma-notice-list" class="ma-notice-list">
+          <div class="ma-notice"><span class="dot ok"></span><div><b>Nacke*Dei ist bereit.</b><small>Alle Meldungen bleiben auf diesem Gerät.</small></div></div>
+        </div>
+      </div>
+
+      <div id="ma-stats" class="ma-stats">
+        <div class="ma-stat"><b id="ma-stat-sessions">0</b><span>Unterhaltungen</span></div>
+        <div class="ma-stat"><b id="ma-stat-notes">0</b><span>Notizen</span></div>
+        <div class="ma-stat"><b id="ma-stat-images">0</b><span>Bilder</span></div>
+      </div>
+
+      <div id="ma-share" class="ma-block">
+        <div class="ma-block-head">Neue öffentliche Seite</div>
+        <p class="ma-text">Nacke*Dei veröffentlicht nichts im Netz. Eine „öffentliche Seite“ gibt es hier bewusst nicht – stattdessen kannst du den Chat lokal exportieren.</p>
+        <div class="ma-actions">
+          <button id="ma-export" class="btn-ghost" type="button">Chat exportieren</button>
+          <button id="ma-open-gallery" class="btn-ghost" type="button">Galerie öffnen</button>
+          <button id="ma-open-notes" class="btn-ghost" type="button">Notizen öffnen</button>
+          <button id="ma-open-settings" class="btn-ghost" type="button">Einstellungen öffnen</button>
+        </div>
+      </div>
+      <p class="m-hint">Keine Wix- oder Cloud-Navigation: Alle Mitgliederbereiche bleiben lokal auf diesem Gerät.</p>
+    </section>
+
+    <section id="ma-gallery" class="ma-panel" role="tabpanel" data-ma-panel="gallery" hidden>
+      <div class="ma-toolbar">
+        <span>Bilder aus dieser Unterhaltung und aus der lokalen Ablage</span>
+        <button id="ma-gallery-refresh" class="mini" type="button" title="Galerie aktualisieren">↻ Aktualisieren</button>
+      </div>
+      <div id="ma-gallery-grid" class="ma-gallery"></div>
+    </section>
+
+    <section id="ma-notes" class="ma-panel" role="tabpanel" data-ma-panel="notes" hidden>
+      <div class="ma-toolbar">
+        <span>Dateien in der lokalen Ablage</span>
+        <button id="ma-notes-refresh" class="mini" type="button" title="Notizen aktualisieren">↻ Aktualisieren</button>
+      </div>
+      <div id="ma-notes-list" class="ma-notes"></div>
+    </section>
+
+    <section id="ma-sessions" class="ma-panel" role="tabpanel" data-ma-panel="sessions" hidden>
+      <div class="ma-toolbar">
+        <span>Lokale Unterhaltungen</span>
+        <button id="ma-sessions-refresh" class="mini" type="button" title="Sitzungen aktualisieren">↻ Aktualisieren</button>
+      </div>
+      <div id="ma-sessions-list" class="ma-notes"></div>
+    </section>
+
+    <section id="ma-settings" class="ma-panel" role="tabpanel" data-ma-panel="settings" hidden>
+      <p class="ma-text">Alle Einstellungen liegen lokal in <code>config.json</code>. Wähle einen Bereich – die Einstellungen öffnen sich an der passenden Stelle.</p>
+      <div class="ma-setting-links">
+        <button type="button" data-sec="sec-ttsforfree"><b>☁️ TTSForFree</b><small>Cloud-Stimme, Favoriten, Fallback</small></button>
+        <button type="button" data-sec="sec-edge-tts"><b>🔊 Stimme</b><small>edge-tts, Sprechtempo</small></button>
+        <button type="button" data-sec="sec-mcu"><b>🎙 MCU</b><small>Mikrofon, Sprache, Auto-Senden</small></button>
+        <button type="button" data-sec="sec-camera"><b>📷 Live-Kamera</b><small>Iriun, Handy, KI-Auto</small></button>
+        <button type="button" data-sec="sec-live"><b>🔴 Live-Chat</b><small>Hören, sehen, sprechen</small></button>
+        <button type="button" data-sec="sec-chat"><b>💬 Chat &amp; Modell</b><small>Persönlichkeit, Kontext, Tokens</small></button>
+        <button type="button" data-sec="sec-search"><b>🌐 Websuche</b><small>Standard, Trefferzahl</small></button>
+        <button type="button" data-sec="sec-files"><b>🗂 Dateien &amp; MCP</b><small>Ablage, Werkzeuge</small></button>
+        <button type="button" data-sec="sec-terminal"><b>&gt;_ Terminal</b><small>Shell, Startordner</small></button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== Live-Gespräch (Vollbild) ===================== -->
+<div id="live-call" class="live-call" role="dialog" aria-modal="true" aria-label="Live-Gespräch" hidden>
+  <video id="lv-cam" class="lv-cam" autoplay playsinline muted></video>
+  <div class="lv-shade" aria-hidden="true"></div>
+  <header class="lv-top">
+    <button id="lv-min" class="lv-ic" type="button" title="Verkleinern – Gespräch läuft weiter" aria-label="Verkleinern">
+      <svg class="ic"><use href="#i-chevron-down"/></svg>
+    </button>
+    <div class="lv-who">
+      <b id="lv-name">Nacke*Dei</b>
+      <span><i class="lv-rec" aria-hidden="true"></i><span id="lv-timer">00:00</span></span>
+    </div>
+    <label class="lv-voice" title="Stimme im Live-Gespräch">
+      <select id="lv-voice" aria-label="Live-Stimme">
+        <option value="">Standardstimme</option>
+        <option value="de-DE-TanjaNeural">Tanja · DE</option>
+        <option value="de-DE-ChristophNeural">Christoph · DE</option>
+        <option value="de-AT-IngridNeural">Ingrid · AT</option>
+        <option value="de-AT-JonasNeural">Jonas · AT</option>
+        <option value="de-CH-LeniNeural">Leni · CH</option>
+        <option value="de-CH-JanNeural">Jan · CH</option>
+      </select>
+      <svg class="ic sm"><use href="#i-chevron-down"/></svg>
+    </label>
+  </header>
+  <div class="lv-stage">
+    <canvas id="lv-orb" class="lv-orb" aria-hidden="true"></canvas>
+    <button id="lv-orb-hit" class="lv-orb-hit" type="button" title="Tippen: unterbrechen bzw. sofort senden" aria-label="Unterbrechen oder senden"></button>
+    <div id="lv-status" class="lv-status" aria-live="polite">Verbinde …</div>
+  </div>
+  <div id="lv-captions" class="lv-captions" aria-live="polite">
+    <p id="lv-cap-user" class="lv-cap user"></p>
+    <p id="lv-cap-ai" class="lv-cap ai"></p>
+  </div>
+  <footer class="lv-controls">
+    <button id="lv-cam-btn" class="lv-btn" type="button" title="Kamera an/aus" aria-pressed="false">
+      <svg class="ic"><use href="#i-video"/></svg><small>Kamera</small>
+    </button>
+    <button id="lv-mute" class="lv-btn" type="button" title="Mikrofon stummschalten" aria-pressed="false">
+      <svg class="ic"><use href="#i-mic"/></svg><small>Stumm</small>
+    </button>
+    <button id="lv-cc" class="lv-btn" type="button" title="Untertitel an/aus" aria-pressed="true">
+      <svg class="ic"><use href="#i-cc"/></svg><small>Untertitel</small>
+    </button>
+    <button id="lv-end" class="lv-btn end" type="button" title="Gespräch beenden">
+      <svg class="ic"><use href="#i-close"/></svg><small>Beenden</small>
+    </button>
+  </footer>
+</div>
+
+<div id="cmd-panel" class="cmd-panel" role="dialog" aria-label="Custom Sprachbefehle" hidden>
+  <div class="cmd-panel-head">
+    <b>Custom Sprachbefehle</b>
+    <button id="cmd-panel-x" class="mini" type="button" aria-label="Schließen">×</button>
+  </div>
+  <div id="cmd-list" class="cmd-list" role="list"></div>
+  <form id="cmd-form" class="cmd-form">
+    <label for="cmd-phrase">Neuer Sprachbefehl</label>
+    <input id="cmd-phrase" type="text" maxlength="64" placeholder="z. B. Bild beschreiben" autocomplete="off" spellcheck="false">
+    <label for="cmd-action">Wirkung</label>
+    <select id="cmd-action">
+      <option value="say">Nachricht senden</option>
+      <option value="send">Text im Feld abschicken</option>
+      <option value="camera">Kamera verbinden</option>
+      <option value="photo">Foto aufnehmen</option>
+      <option value="camera_auto">Kamera auf Auto</option>
+      <option value="live_on">Live-Modus starten</option>
+      <option value="live_off">Live-Modus beenden</option>
+      <option value="stop">Stopp</option>
+    </select>
+    <label id="cmd-text-label" for="cmd-text">Text der Nachricht</label>
+    <textarea id="cmd-text" rows="2" maxlength="400" placeholder="Wird nach dem Wake-Wort sofort gesendet"></textarea>
+    <p id="cmd-hint" class="cmd-hint">Nach dem Wake-Wort als ganzen Satz sprechen. Der Befehl gilt sofort.</p>
+    <button id="cmd-save" class="btn-primary" type="submit">Übernehmen</button>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/vendor/xterm.js"></script>
+<script src="/vendor/addon-fit.js"></script>
+<script src="/js/ttsforfree.js"></script>
+<script src="/js/wakeword.js"></script>
+<script src="/js/wakecommands.js"></script>
+<script src="/js/livespeech.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Secrets — never commit real credentials
+.env
+tunnel/traffic-policy.yml
+config.json
+*.bak-single
+
+# Runtime data (sessions, notes, audio, generated images, logs)
+data/
+
+# Model weights and binaries (large / license-restricted)
+models/
+bin/
+pylibs/
+venv/
+blockbench-mcp/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Operations
+*.log
+ngrok*.pid
+ngrok-url.txt
+
+# Editor / OS
+.DS_Store

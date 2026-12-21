@@ -1,0 +1,18 @@
+# ngrok traffic policy (example) — copy to tunnel/traffic-policy.yml and set your own credentials.
+# Keep the file at chmod 600 and never commit it.
+on_http_request:
+  - name: "Password protection KI-Chat"
+    actions:
+      - type: basic-auth
+        config:
+          realm: "NackeDei KI-Chat"
+          credentials:
+            - "nackedei:<PASSWORT>"
+          enforce: true
+  - name: "Block terminal and shutdown from outside"
+    expressions:
+      - "req.url.path == '/ws/terminal' || req.url.path == '/shutdown'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403
