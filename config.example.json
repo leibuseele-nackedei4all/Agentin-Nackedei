@@ -1,0 +1,142 @@
+{
+  "ai_port": 8080,
+  "web_port": 8090,
+  "model_name": "Gemma-4-E2B Q4 (Text + Bild)",
+  "ctx_messages": 8,
+  "max_tokens": 2000,
+  "temperature": 0.55,
+  "top_k": 64,
+  "top_p": 0.9,
+  "repeat_penalty": 1.15,
+  "voice_enabled": false,
+  "tts_provider": "edge",
+  "tts_voice": "de-DE-TanjaNeural",
+  "tts_rate": "+5%",
+  "ttsforfree_language": "de",
+  "ttsforfree_pitch": null,
+  "ttsforfree_fallback_edge": true,
+  "ttsforfree_poll_timeout_sec": 600,
+  "ttsforfree_default_profile": "young-german-woman",
+  "search_default": true,
+  "search_results": 5,
+  "use_text_model": false,
+  "disable_thinking": true,
+  "files_workspace": "",
+  "terminal_enabled": true,
+  "terminal_cwd": "",
+  "cam_auto_interval": 60,
+  "cam_auto_default": false,
+  "live_camera": true,
+  "live_autostart": false,
+  "live_short": true,
+  "live_bargein": true,
+  "live_captions": false,
+  "live_pause_ms": 1400,
+  "live_voice": "de-DE-TanjaNeural",
+  "agents": [
+    {
+      "id": "agent-c8002b9f",
+      "name": "nackedei2",
+      "emoji": "🤖",
+      "profile": "",
+      "tasks": "",
+      "keep_persona": true,
+      "created": "2026-12-14T23:58:43.725Z",
+      "updated": "2026-12-19T17:11:33",
+      "mcp": [
+        "gedaechtnis",
+        "dateien"
+      ]
+    },
+    {
+      "id": "agent-56630f7b",
+      "name": "RechercheTim",
+      "emoji": "🤖",
+      "profile": "Du bist zuständig für einwandfreie Web Recherche und gibst nur facktenbasierte und fundierte Tatsachen raus. Kein Halluzinieren oder spekulieren. Auch keine Vorschläge für weitere verfahren beiderseits anstellen.",
+      "tasks": "",
+      "keep_persona": false,
+      "created": "2026-12-15T00:01:36.591Z",
+      "updated": "2026-12-19T17:11:33",
+      "mcp": [
+        "gedaechtnis",
+        "dateien"
+      ]
+    },
+    {
+      "id": "agent-d535b633",
+      "name": "deepsearch",
+      "emoji": "🤖",
+      "profile": "",
+      "tasks": "Tiefe websuche , niemals über google sondern immer über Duckduckg oder https://www.ecosia.org/ . Sei immer sehr kritisch was das aussuche und verwenden von informationen geht . Schau immer das der wahrheitsgehalt nachvollziehbar ist und du nur fundierte fakten mit quellenverweise als Ergebniss ausgibst.",
+      "keep_persona": false,
+      "created": "2026-12-19T16:11:33.272Z",
+      "updated": "2026-12-19T17:11:33",
+      "mcp": [
+        "gedaechtnis",
+        "dateien"
+      ]
+    }
+  ],
+  "comfyui_enabled": true,
+  "comfyui_url": "http://127.0.0.1:8188",
+  "comfyui_checkpoint": "CyberRealisticXLPlay_V10.0_FP16.safetensors",
+  "comfyui_steps": 18,
+  "comfyui_cfg": 6.0,
+  "comfyui_sampler": "dpmpp_2m",
+  "comfyui_scheduler": "karras",
+  "comfyui_width": 768,
+  "comfyui_height": 768,
+  "comfyui_negative": "ugly, deformed, blurry, low quality, watermark, text, logo",
+  "comfyui_timeout": 300,
+  "comfyui_autostart": true,
+  "comfyui_dir": "/pfad/zu/ComfyUI",
+  "comfyui_python": "/pfad/zu/venv/bin/python3",
+  "llamafile_bin": "bin/llama-b12110/llama-server",
+  "gguf": "models/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+  "mmproj": "models/mmproj-Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+  "ctx": 4096,
+  "gpu": "auto",
+  "translate_port": 8081,
+  "translate_gguf": "",
+  "text_port": 8081,
+  "text_ctx": 4096,
+  "soul_file": "SOUL.example.md",
+  "agents_file": "AGENTS.example.md",
+  "mcp_servers": [
+    {
+      "name": "gedaechtnis",
+      "enabled": true,
+      "command": [
+        "python3",
+        "mcp/memory-server.py"
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "dateien",
+      "enabled": true,
+      "command": [
+        "python3",
+        "mcp/files-server.py"
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "blockbench",
+      "enabled": false,
+      "command": [
+        "node",
+        "dist/index.js"
+      ],
+      "timeout": 60,
+      "cwd": "blockbench-mcp"
+    },
+    {
+      "name": "comfyui mcp",
+      "enabled": false,
+      "url": "http://cloud.comfy.org/mcp",
+      "timeout": 60
+    }
+  ],
+  "image_first": true
+}
